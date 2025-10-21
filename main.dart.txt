@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+import 'dart:math';
+
+void main() {
+  runApp(RandomQuoteApp());
+}
+
+class RandomQuoteApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Random Quote Generator',
+      home: QuoteScreen(),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+class QuoteScreen extends StatefulWidget {
+  @override
+  _QuoteScreenState createState() => _QuoteScreenState();
+}
+
+class _QuoteScreenState extends State<QuoteScreen> {
+  final List<Map<String, String>> quotes = [
+    {
+      "quote": "Believe you can and you're halfway there.",
+      "author": "Theodore Roosevelt"
+    },
+    {
+      "quote": "The only limit to our realization of tomorrow is our doubts of today.",
+      "author": "Franklin D. Roosevelt"
+    },
+    {
+      "quote": "Hardships often prepare ordinary people for an extraordinary destiny.",
+      "author": "C.S. Lewis"
+    },
+    {
+      "quote": "Dream big and dare to fail.",
+      "author": "Norman Vaughan"
+    },
+    {
+      "quote": "You are never too old to set another goal or to dream a new dream.",
+      "author": "C.S. Lewis"
+    }
+  ];
+
+  int currentIndex = 0;
+
+  void generateQuote() {
+    setState(() {
+      currentIndex = Random().nextInt(quotes.length);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final currentQuote = quotes[currentIndex];
+    return Scaffold(
+      backgroundColor: Colors.blueGrey[50],
+      appBar: AppBar(
+        title: Text("Random Quote Generator"),
+        centerTitle: true,
+        backgroundColor: Colors.deepPurple,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.format_quote, size: 50, color: Colors.deepPurple),
+              SizedBox(height: 20),
+              Text(
+                '"${currentQuote['quote']}"',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontStyle: FontStyle.italic,
+                  color: Colors.black87,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 20),
+              Text(
+                "- ${currentQuote['author']}",
+                style: TextStyle(
+                  fontSize: 18,
+                  color: Colors.deepPurple,
+                ),
+                textAlign: TextAlign.right,
+              ),
+              SizedBox(height: 40),
+              ElevatedButton(
+                onPressed: generateQuote,
+                child: Text("New Quote"),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.deepPurple,
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 30.0, vertical: 15.0),
+                  textStyle: TextStyle(fontSize: 16),
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
